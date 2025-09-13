@@ -1,0 +1,60 @@
+<!-- adaptive_learning_dashboard_v1_20250913.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Adaptive Learning Platform Dashboard</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body { font-family: Arial, sans-serif; background: #f7fcff; margin: 0; }
+        .container { max-width: 800px; margin: 40px auto; background: #fff; padding: 30px; border-radius: 10px; box-shadow: 0 2px 8px #d7e0e5; }
+        h1 { color: #3198e1; }
+        section { margin-bottom: 28px; }
+        input[type="file"] { padding: 5px 0; }
+        button { background: #3198e1; color: #fff; border: none; padding: 8px 20px; border-radius: 5px; cursor: pointer; }
+        .progress-bar { height: 20px; background: #e0f3fa; border-radius: 10px; }
+        .progress { height: 100%; background: #3198e1; border-radius: 10px; transition: width 0.4s;}
+        .recommendations { background: #f0f8ff; padding: 10px; border-radius: 8px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Adaptive Learning Platform</h1>
+        <section>
+            <h2>1. Upload Study Document</h2>
+            <form id="uploadForm">
+                <input type="file" id="studyDocument" name="studyDocument" accept=".pdf,.doc,.docx,.txt">
+                <button type="submit">Upload</button>
+            </form>
+            <div id="uploadStatus"></div>
+        </section>
+        <section>
+            <h2>2. Automated Assessment</h2>
+            <button onclick="getAssessment()">Get Assessment</button>
+            <div id="assessmentOutput"></div>
+        </section>
+        <section>
+            <h2>3. Progress Analytics</h2>
+            <div class="progress-bar">
+                <div class="progress" id="progressVal" style="width: 67%;"></div>
+            </div>
+            <p>Completion: <span id="progressText">67%</span></p>
+        </section>
+        <section>
+            <h2>4. AI-driven Study Recommendations</h2>
+            <div class="recommendations" id="recommendationsBox">Review "Module 2: Machine Learning Basics" and "Attempt Quiz 3".</div>
+        </section>
+    </div>
+    <script>
+        document.getElementById('uploadForm').onsubmit = function(e) {
+            e.preventDefault();
+            document.getElementById('uploadStatus').innerText = "Document uploaded and processed! [Demo]";
+        }
+        function getAssessment() {
+            document.getElementById('assessmentOutput').innerText = 
+                "1. What is Adaptive Learning?\n2. Define AI recommendation. [Demo]";
+        }
+        // You can extend these JS functions to integrate backend endpoints and dynamic updates.
+    </script>
+</body>
+</html>
